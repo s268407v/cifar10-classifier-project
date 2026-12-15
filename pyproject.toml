@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cifar10-classifier-project"
+version = "0.1.0"
+description = "A modular and testable CIFAR-10 image classifier using PyTorch"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["torch", "torchvision"]
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cifar_project"]
